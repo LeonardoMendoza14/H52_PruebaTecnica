@@ -12,6 +12,7 @@ import kotlin.jvm.java
 
 @Dao
 interface FormsDao {
+
     @Query("SELECT * FROM form_table WHERE id = :id")
     suspend fun getFormById(id: Long): FormEntity?
 
@@ -19,7 +20,7 @@ interface FormsDao {
     fun getAllForms(): Flow<List<FormEntity>>
 
     @Insert(onConflict = (OnConflictStrategy.REPLACE))
-    suspend fun insertForm(form: FormEntity)
+    suspend fun insertForm(form: FormEntity): Int
 
     @Delete
     suspend fun deleteForm(form: FormEntity)
