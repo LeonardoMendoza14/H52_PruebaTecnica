@@ -7,7 +7,7 @@ data class FormModel(
     val type: BerryType,
     val quality: Int,
     val photo: String,
-    val isSynced: Boolean,
     val date: Long = System.currentTimeMillis(),
-    val comment: String
+    val comment: String,
+    val isSynced: Boolean
 )
