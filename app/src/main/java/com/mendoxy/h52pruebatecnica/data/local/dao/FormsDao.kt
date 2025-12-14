@@ -19,6 +19,9 @@ interface FormsDao {
     @Query("SELECT * FROM form_table")
     fun getAllForms(): Flow<List<FormEntity>>
 
+    @Query("SELECT * FROM form_table WHERE isSynced = 0")
+    suspend fun getUnsyncedForms(): List<FormEntity>
+
     @Insert(onConflict = (OnConflictStrategy.REPLACE))
     suspend fun insertForm(form: FormEntity): Int
 

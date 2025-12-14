@@ -8,6 +8,8 @@ interface FormRepository {
 
     fun getAllForms(): Flow<List<FormModel>>
     suspend fun getFormById(id: Long): FormModel?
+    suspend fun getUnsyncedForms(): List<FormModel>
+    suspend fun markAsSynced(id: Long)
     suspend fun insertForm(form: FormModel)
     suspend fun deleteForm(form: FormModel)
     suspend fun updateForm(form: FormModel)

@@ -85,4 +85,10 @@ dependencies {
 
     // Coil
     implementation(libs.coil.compose)
+
+    // WorkManager
+    implementation(libs.workManager)
+    implementation(libs.hilt.workManager)
+    ksp(libs.hilt.compiler.workManager)
+
 }

@@ -25,6 +25,19 @@ class FormRepositoryImpl @Inject constructor(
         return formDao.getFormById(id)?.toModel()
     }
 
+    override suspend fun getUnsyncedForms(): List<FormModel> {
+        return formDao.getUnsyncedForms().map {
+            it.toModel()
+        }
+    }
+
+    override suspend fun markAsSynced(id: Long) {
+        val form = formDao.getFormById(id)
+        if(form != null){
+            formDao.updateForm(form.copy(isSynced = true))
+        }
+    }
+
     override suspend fun insertForm(form: FormModel) {
         // deuda: Esto deberiamos atraparlo con un try-catch y retornar un Result
         formDao.insertForm(form.toEntity())
