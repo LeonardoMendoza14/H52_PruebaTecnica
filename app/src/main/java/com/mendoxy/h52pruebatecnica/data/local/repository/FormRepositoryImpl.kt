@@ -32,10 +32,7 @@ class FormRepositoryImpl @Inject constructor(
     }
 
     override suspend fun markAsSynced(id: Long) {
-        val form = formDao.getFormById(id)
-        if(form != null){
-            formDao.updateForm(form.copy(isSynced = true))
-        }
+        formDao.markAsSynced(id)
     }
 
     override suspend fun insertForm(form: FormModel) {

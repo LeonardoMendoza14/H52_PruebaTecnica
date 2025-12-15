@@ -8,7 +8,6 @@ import androidx.room.Query
 import androidx.room.Update
 import com.mendoxy.h52pruebatecnica.data.local.entity.FormEntity
 import kotlinx.coroutines.flow.Flow
-import kotlin.jvm.java
 
 @Dao
 interface FormsDao {
@@ -22,8 +21,12 @@ interface FormsDao {
     @Query("SELECT * FROM form_table WHERE isSynced = 0")
     suspend fun getUnsyncedForms(): List<FormEntity>
 
+    @Query("UPDATE form_table SET isSynced = 1 WHERE id = :id")
+    suspend fun markAsSynced(id: Long)
+
+
     @Insert(onConflict = (OnConflictStrategy.REPLACE))
-    suspend fun insertForm(form: FormEntity): Int
+    suspend fun insertForm(form: FormEntity)
 
     @Delete
     suspend fun deleteForm(form: FormEntity)
