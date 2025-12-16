@@ -1,5 +1,6 @@
 package com.mendoxy.h52pruebatecnica.data.framework
 
+import android.util.Log
 import androidx.work.Constraints
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
@@ -28,6 +29,7 @@ class WorkManagerSyncScheduler @Inject constructor(
             ExistingWorkPolicy.KEEP, // Si ya hay uno en cola no agregamos otro
             syncRequest
         )
+        Log.e("SALIDA", "Agregado a la cola")
     }
 
 }

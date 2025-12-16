@@ -1,6 +1,7 @@
 package com.mendoxy.h52pruebatecnica.data.network
 
 import com.mendoxy.h52pruebatecnica.data.network.formResponse.FormResponseWrapper
+import kotlinx.coroutines.flow.Flow
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -16,7 +17,7 @@ interface BerryApiService {
     suspend fun sendFormat(@Body inspection: FormResponseWrapper): Response<Unit>
 
     @GET("api/inspections")
-    suspend fun getInspections(): Response<List<FormResponseWrapper>>
+    suspend fun getInspections(): Flow<List<FormResponseWrapper>>
 
     @GET("api/inspections/{id}")
     suspend fun getInspectionById(
@@ -27,7 +28,7 @@ interface BerryApiService {
     suspend fun updateInspection(
         @Query("id") id: String,
         @Body inspection: FormResponseWrapper
-    )
+    ): Response<Unit>
 
     @DELETE("api/inspections")
     suspend fun deleteInspection(

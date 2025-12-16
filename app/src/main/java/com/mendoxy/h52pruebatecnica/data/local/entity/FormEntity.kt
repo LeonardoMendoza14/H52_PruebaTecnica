@@ -1,5 +1,6 @@
 package com.mendoxy.h52pruebatecnica.data.local.entity
 
+import android.net.Uri
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 

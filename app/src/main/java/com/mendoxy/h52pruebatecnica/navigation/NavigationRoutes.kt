@@ -10,7 +10,7 @@ sealed class NavigationRoutes(): NavKey{
     @Serializable
     data object HomeScreenRoute: NavigationRoutes()
     @Serializable
-    data class FormScreen(val model: String?): NavigationRoutes()
+    data class FormScreen(val model: Long?): NavigationRoutes()
     @Serializable
     data object WebView: NavigationRoutes()
 }

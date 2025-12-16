@@ -11,6 +11,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
+import okhttp3.Response
 
 class SyncWorker(
     context: Context,
@@ -26,7 +27,6 @@ class SyncWorker(
 
     override suspend fun doWork(): Result{
         val appContext = applicationContext
-        // Obtener las dependencias correspondientes
         val entryPoint = EntryPointAccessors.fromApplication(
             appContext,
             SyncWorkerEntryPoint::class.java
@@ -35,30 +35,32 @@ class SyncWorker(
         val apiService = entryPoint.getApiService()
 
         return try{
-            // Buscamos en room lo que falte de subir
-            // Aserarme de tener la siguiente funcion en el repo: GetUnsyncedForms()
             val pendingForms = repository.getUnsyncedForms()
 
             if (pendingForms.isEmpty()){
                 return Result.success()
             }
 
-            // Iteramos para subir uno por uno
             for(form in pendingForms){
-                // Convertir la imagen a Base 64
-                val base64Image = fileToBase64(form.photo) ?: ""
+                val base64Image = fileToBase64(form.photo.toString()) ?: ""
 
-                // Crear el objeto para enviarlo
                 val request = form.toWrapper(base64Image)
 
                 // Enviar el objeto
-                val response = apiService.sendFormat(request)
+                val exist = apiService.getInspectionById(form.id.toString()).isSuccessful
+                var response: retrofit2.Response<Unit>
+                if(exist){
+                    response = apiService.updateInspection(form.id.toString(), request)
+                    Log.d("SyncWorker", "Formulario actualizado")
+                }else{
+                    response = apiService.sendFormat(request)
+                    Log.d("SyncWorker", "Formulario enviado")
+                }
 
                 if(response.isSuccessful){
                     repository.markAsSynced(form.id)
                     Log.d("SyncWorker", "Formulario subido correctamente")
                 }else{
-                    // Si falla uno no pasa nada, continuamos con el for
                     Log.d("SyncWorker", "Error al subir el formulario")
                 }
 

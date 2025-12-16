@@ -32,7 +32,7 @@ import kotlin.collections.mutableListOf
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    onSelectForm: (String) -> Unit = {}, // todo: Cambiar por el model
+    onSelectForm: (Long) -> Unit = {}, // todo: Cambiar por el model
     onNewForm: () -> Unit = {}
 ) {
 

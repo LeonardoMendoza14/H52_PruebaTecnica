@@ -60,22 +60,20 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.mendoxy.h52pruebatecnica.ui.components.DefaultHeader
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 @Composable
 fun FormScreen(
     modifier: Modifier = Modifier,
-    formModel: String?, // todo: Cambiar por el model
-    onBack: () -> Unit = {}
+    formModel: Long?,
+    onBack: () -> Unit = {},
+    vm: FormViewModel = hiltViewModel()
 ) {
-
-    var state by remember { mutableStateOf(BerryType.ARANDANO) }
-    var idState by remember { mutableStateOf("") }
-    var qualityState by remember { mutableStateOf(1)}
-    var selectedImage: Uri
-    var comments by remember { mutableStateOf("")}
+    val state by vm.formState.collectAsState()
 
     Scaffold(
         topBar = {
@@ -114,9 +112,9 @@ fun FormScreen(
                         ) {
                             LabeledTextField(
                                 label = "ID del Lote",
-                                value = idState,
+                                value = state.id,
                                 onValueChange = { new ->
-                                    idState = new
+                                    vm.onEvent(FormEvent.EditId(new))
                                 },
                                 placeholder = "Ej: 232321",
                                 isRequired = true
@@ -126,9 +124,9 @@ fun FormScreen(
 
                             BerryDropdownSelector(
                                 label = "Tipo de Berry",
-                                selectedOption = state,
+                                selectedOption = state.type,
                                 onOptionSelected = { new ->
-                                    state = new
+                                    vm.onEvent(FormEvent.EditType(new))
                                 },
                                 isRequired = true
                             )
@@ -142,9 +140,9 @@ fun FormScreen(
                             title = "Evaluación de Calidad"
                         ) {
                             ProductQualitySelector(
-                                currentValue = qualityState,
+                                currentValue = state.quality,
                                 onValueChange = { new ->
-                                    qualityState = new
+                                    vm.onEvent(FormEvent.EditQuality(new))
                                 }
                             )
                         }
@@ -154,10 +152,10 @@ fun FormScreen(
                 item {
                     Column {
                         SectionCard(
-                            title = "Fotografia"
+                            title = "Fotografía"
                         ) {
                             ImagePickerField{ new ->
-                                selectedImage = new
+                                vm.onEvent(FormEvent.EditUri(new))
                             }
                         }
                     }
@@ -166,13 +164,13 @@ fun FormScreen(
                 item {
                     Column {
                         SectionCard(
-                            title = "Fotografia"
+                            title = "Comentarios"
                         ) {
                             LabeledTextField(
                                 label = "Comentario",
-                                value = comments,
+                                value = state.comments,
                                 onValueChange = { new ->
-                                    comments = new
+                                    vm.onEvent(FormEvent.EditComment(new))
                                 },
                                 placeholder = "Ej: Buen producto",
                                 isRequired = true,
@@ -184,8 +182,13 @@ fun FormScreen(
 
                 item {
                     FormActionButtonsRow(
-                        onCancelClick = {},
-                        onSaveClick = {}
+                        onCancelClick = {
+                            onBack()
+                        },
+                        onSaveClick = {
+                            vm.onEvent(FormEvent.Save)
+                            onBack()
+                        }
                     )
                 }
 
