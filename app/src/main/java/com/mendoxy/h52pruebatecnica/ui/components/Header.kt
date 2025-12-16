@@ -37,7 +37,7 @@ fun DefaultHeader(
     modifier: Modifier = Modifier,
     title: String = "",
     content: String = "",
-    regs: Int = 0,
+    regs: String = "",
     onLeadingClick: () -> Unit = {},
     onTrailingClick: () -> Unit = {},
     leadingContent: (@Composable () -> Unit)? = null,
@@ -72,7 +72,7 @@ fun DefaultHeader(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(text = title, color = MaterialTheme.colorScheme.onPrimary)
-                    Text(text = "$regs $content", color = MaterialTheme.colorScheme.onSecondary)
+                    Text(text = "${regs} $content", color = MaterialTheme.colorScheme.onSecondary)
 
 
                 }
@@ -82,7 +82,7 @@ fun DefaultHeader(
                 Button(
                     shape = RoundedCornerShape(10.dp),
                     onClick = {
-
+                        onTrailingClick()
                     }
                 ) {
                     trailingContent()

@@ -184,19 +184,14 @@ fun FormCard(
                     .fillMaxWidth()
                     .padding(16.dp)
             ) {
-                FormCardComplement.InfoField(
-                    label = "Lote",
-                    content = id
-                )
-                Spacer(Modifier.height(12.dp))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     FormCardComplement.InfoField(
-                        label = "Berry",
-                        content = berry
+                        label = "Lote",
+                        content = id
                     )
 
                     FormCardComplement.InfoField(
@@ -206,6 +201,13 @@ fun FormCard(
 
                 }
 
+                Spacer(Modifier.height(12.dp))
+
+
+                FormCardComplement.InfoField(
+                    label = "Berry",
+                    content = berry
+                )
                 Spacer(Modifier.height(12.dp))
 
                 FormCardComplement.InfoField(

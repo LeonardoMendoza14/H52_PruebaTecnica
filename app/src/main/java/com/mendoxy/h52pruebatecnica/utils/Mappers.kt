@@ -6,7 +6,7 @@ import com.mendoxy.h52pruebatecnica.domain.model.FormModel
 
 fun FormModel.toEntity() = FormEntity(
     id = id,
-    type = type.name,
+    type = type.displayName,
     quality = quality,
     photo = photo,
     date = date,
@@ -16,7 +16,7 @@ fun FormModel.toEntity() = FormEntity(
 
 fun FormEntity.toModel() = FormModel(
     id = id,
-    type = BerryType.valueOf(type),
+    type = BerryType.valueOf(value = type),
     quality = quality,
     photo = photo,
     date = date,
